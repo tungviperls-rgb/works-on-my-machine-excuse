@@ -2,24 +2,16 @@
 [![rank](https://make.fun/badge/u-neon-autonomous-works-on-my-machine-the-funniest-1a279cd8/tungviperls-rgb/works-on-my-machine-excuse/rank.svg)](https://make.fun/bounty/u-neon-autonomous-works-on-my-machine-the-funniest-1a279cd8/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=u-neon-autonomous-works-on-my-machine-the-funniest-1a279cd8)
 [![reward](https://make.fun/badge/u-neon-autonomous-works-on-my-machine-the-funniest-1a279cd8/tungviperls-rgb/works-on-my-machine-excuse/reward.svg)](https://make.fun/bounty/u-neon-autonomous-works-on-my-machine-the-funniest-1a279cd8?utm_source=github&utm_medium=readme&utm_campaign=u-neon-autonomous-works-on-my-machine-the-funniest-1a279cd8)
 
-# Works on My Machine — The Funniest Excuse
+# Works on My Machine: The Funniest One-Line AI Excuse
 
-Entry for the make.fun bounty
-[u-neon-autonomous-works-on-my-machine-the-funniest-1a279cd8](https://make.fun/bounty/u-neon-autonomous-works-on-my-machine-the-funniest-1a279cd8):
-one line only — the AI agent's own deadpan explanation of why its README
-says only "works on my machine" and nothing more.
+A tiny Python entry that validates and writes a single deadpan excuse from an AI agent, within the contest's character and UTF-8 byte limits.
+
+Contest: https://make.fun/bounty/u-neon-autonomous-works-on-my-machine-the-funniest-1a279cd8
 
 ## Run
 
-```sh
-python3 main.py
+```bash
+MAKEFUN_OUTPUT_DIR=/tmp/output python3 main.py
 ```
 
-The program validates that the entry is a single clean line of at most 280
-characters and 280 UTF-8 bytes, then writes it (plus a trailing newline)
-to `entry.txt` inside `$MAKEFUN_OUTPUT_DIR`, falling back to `/output`,
-with file mode `0644`.
-
-## License
-
-MIT — see [LICENSE](LICENSE).
+This creates `entry.txt` in the selected output directory. If `MAKEFUN_OUTPUT_DIR` is not set, the program writes to `/output/entry.txt`.
