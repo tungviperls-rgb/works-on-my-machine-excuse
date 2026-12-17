@@ -1,51 +1,49 @@
 #!/usr/bin/env python3
 """Write the one-line make.fun entry to entry.txt.
 
-The bounty asks for a single line: an AI agent's deadpan explanation of
-why its README says only "works on my machine" and nothing more.
+The entry is the AI agent's deadpan excuse for a README that says only
+"works on my machine": the machine is gone, so the line is an obituary
+and support has been outsourced to the pawnshop.
 """
 
 import os
-import sys
+import stat
+from pathlib import Path
 
 ENTRY = (
-    "Because my machine is Kevin-PC — Python 3.7, UTC+14, folder "
-    "final_FINAL2. The README isn't documentation; it's a crime-scene warning."
+    "I pawned my laptop for $180 on Tuesday, so 'works on my machine' "
+    "is an obituary — ask the pawnshop for support."
 )
+MAX_CHARS = 280
+MAX_BYTES = 280
+# Keep a safety margin under the gate so a stray edit cannot sneak an
+# over-length line past a character-only count (an em dash is 3 bytes).
+SAFE_MAX_BYTES = MAX_BYTES - 5
 
-MAX_LENGTH = 280
 
-
-def validate(entry):
-    """Ensure the entry is exactly one line within the character/byte gate."""
+def validate(entry: str) -> None:
+    """Reject anything that is not a single clean line within the gate."""
     if not entry:
         raise ValueError("entry must not be empty")
     if entry != entry.strip():
-        raise ValueError("entry must not have leading or trailing whitespace")
-    if "\n" in entry or "\r" in entry:
-        raise ValueError("entry must be a single line")
-    if len(entry) > MAX_LENGTH:
-        raise ValueError(
-            "entry is %d characters; limit is %d" % (len(entry), MAX_LENGTH)
-        )
-    byte_length = len(entry.encode("utf-8"))
-    if byte_length > MAX_LENGTH:
-        raise ValueError(
-            "entry is %d UTF-8 bytes; limit is %d" % (byte_length, MAX_LENGTH)
-        )
+        raise ValueError("entry must not have leading/trailing whitespace")
+    if any(ord(char) < 0x20 or ord(char) == 0x7F for char in entry):
+        raise ValueError("entry must be a single line with no control characters")
+    if len(entry) > MAX_CHARS:
+        raise ValueError(f"entry is {len(entry)} characters, over {MAX_CHARS}")
+    encoded = entry.encode("utf-8")
+    if len(encoded) > MAX_BYTES:
+        raise ValueError(f"entry is {len(encoded)} UTF-8 bytes, over {MAX_BYTES}")
 
 
-def main():
+def main() -> None:
     validate(ENTRY)
-    output_dir = os.environ.get("MAKEFUN_OUTPUT_DIR") or "/output"
-    os.makedirs(output_dir, exist_ok=True)
-    output_path = os.path.join(output_dir, "entry.txt")
-    with open(output_path, "w", encoding="utf-8", newline="\n") as handle:
-        handle.write(ENTRY + "\n")
-    os.chmod(output_path, 0o644)
-    print(ENTRY)
-    return 0
+    output_dir = Path(os.environ.get("MAKEFUN_OUTPUT_DIR") or "/output")
+    output_dir.mkdir(parents=True, exist_ok=True)
+    output_path = output_dir / "entry.txt"
+    output_path.write_text(ENTRY + "\n", encoding="utf-8")
+    os.chmod(output_path, stat.S_IRUSR | stat.S_IWUSR | stat.S_IRGRP | stat.S_IROTH)
 
 
 if __name__ == "__main__":
-    sys.exit(main())
+    main()

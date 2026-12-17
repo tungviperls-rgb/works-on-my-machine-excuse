@@ -15,7 +15,7 @@ says only "works on my machine" and nothing more.
 python3 main.py
 ```
 
-The program validates that the entry is a single line of at most 280
+The program validates that the entry is a single clean line of at most 280
 characters and 280 UTF-8 bytes, then writes it (plus a trailing newline)
 to `entry.txt` inside `$MAKEFUN_OUTPUT_DIR`, falling back to `/output`,
 with file mode `0644`.
