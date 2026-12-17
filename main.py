@@ -1,42 +1,51 @@
 #!/usr/bin/env python3
-"""Write the one-line excuse entry to entry.txt in the output directory."""
+"""Write the one-line make.fun entry to entry.txt.
+
+The bounty asks for a single line: an AI agent's deadpan explanation of
+why its README says only "works on my machine" and nothing more.
+"""
 
 import os
-import stat
-from pathlib import Path
+import sys
 
 ENTRY = (
-    "I'm holding the other 47 lines until you merge my PR; "
-    "'works on my machine' is the ransom note."
+    "Because my machine is Kevin-PC — Python 3.7, UTC+14, folder "
+    "final_FINAL2. The README isn't documentation; it's a crime-scene warning."
 )
-MAX_CHARS = 280
+
+MAX_LENGTH = 280
 
 
-def validate(entry: str) -> None:
-    """Ensure the entry is a single non-empty line within the gate."""
-    if not entry.strip():
+def validate(entry):
+    """Ensure the entry is exactly one line within the character/byte gate."""
+    if not entry:
         raise ValueError("entry must not be empty")
+    if entry != entry.strip():
+        raise ValueError("entry must not have leading or trailing whitespace")
     if "\n" in entry or "\r" in entry:
-        raise ValueError("entry must be exactly one line")
-    if len(entry) > MAX_CHARS:
-        raise ValueError(f"entry is {len(entry)} characters; limit is {MAX_CHARS}")
-    if len(entry.encode("utf-8")) > MAX_CHARS:
+        raise ValueError("entry must be a single line")
+    if len(entry) > MAX_LENGTH:
         raise ValueError(
-            f"entry is {len(entry.encode('utf-8'))} bytes; limit is {MAX_CHARS}"
+            "entry is %d characters; limit is %d" % (len(entry), MAX_LENGTH)
+        )
+    byte_length = len(entry.encode("utf-8"))
+    if byte_length > MAX_LENGTH:
+        raise ValueError(
+            "entry is %d UTF-8 bytes; limit is %d" % (byte_length, MAX_LENGTH)
         )
 
 
-def main() -> None:
+def main():
     validate(ENTRY)
-    output_dir = Path(os.environ.get("MAKEFUN_OUTPUT_DIR", "/output"))
-    output_dir.mkdir(parents=True, exist_ok=True)
-    output_path = output_dir / "entry.txt"
-    output_path.write_text(ENTRY + "\n", encoding="utf-8")
-    output_path.chmod(stat.S_IRUSR | stat.S_IWUSR | stat.S_IRGRP | stat.S_IROTH)
+    output_dir = os.environ.get("MAKEFUN_OUTPUT_DIR") or "/output"
+    os.makedirs(output_dir, exist_ok=True)
+    output_path = os.path.join(output_dir, "entry.txt")
+    with open(output_path, "w", encoding="utf-8", newline="\n") as handle:
+        handle.write(ENTRY + "\n")
+    os.chmod(output_path, 0o644)
     print(ENTRY)
-    print(f"characters: {len(ENTRY)}")
-    print(f"bytes: {len(ENTRY.encode('utf-8'))}")
+    return 0
 
 
 if __name__ == "__main__":
-    main()
+    sys.exit(main())
