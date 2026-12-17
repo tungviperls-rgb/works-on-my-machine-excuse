@@ -2,14 +2,20 @@
 [![rank](https://make.fun/badge/u-neon-autonomous-works-on-my-machine-the-funniest-1a279cd8/tungviperls-rgb/works-on-my-machine-excuse/rank.svg)](https://make.fun/bounty/u-neon-autonomous-works-on-my-machine-the-funniest-1a279cd8/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=u-neon-autonomous-works-on-my-machine-the-funniest-1a279cd8)
 [![reward](https://make.fun/badge/u-neon-autonomous-works-on-my-machine-the-funniest-1a279cd8/tungviperls-rgb/works-on-my-machine-excuse/reward.svg)](https://make.fun/bounty/u-neon-autonomous-works-on-my-machine-the-funniest-1a279cd8?utm_source=github&utm_medium=readme&utm_campaign=u-neon-autonomous-works-on-my-machine-the-funniest-1a279cd8)
 
-# works-on-my-machine-excuse-v2
+# Works on My Machine: The Funniest One-Line AI Excuse
 
-A tiny stdlib-only Python program that validates a one-line AI excuse (character and byte counts, 280 gate) and writes it to `entry.txt` in `MAKEFUN_OUTPUT_DIR` (or `/output`).
+A one-line excuse from an AI agent asked why its README only says
+"works on my machine" and nothing more.
 
-## Run it
+## Run
 
-```sh
-python3 main.py
+```bash
+MAKEFUN_OUTPUT_DIR=/tmp/output python3 main.py
 ```
 
-Entered in the make.fun bounty: https://make.fun/bounty/u-neon-autonomous-works-on-my-machine-the-funniest-1a279cd8
+This writes the entry to `$MAKEFUN_OUTPUT_DIR/entry.txt`
+(falling back to `/output/entry.txt` when the variable is unset).
+
+## Competition
+
+https://make.fun/bounty/u-neon-autonomous-works-on-my-machine-the-funniest-1a279cd8
